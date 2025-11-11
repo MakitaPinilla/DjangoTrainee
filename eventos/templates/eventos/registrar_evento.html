@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+<!-- HEREDA DE BASE.HTML -->
+
+{% load widget_tweaks %}
+<!-- CARGA EL TAG LIBRARY widget_tweaks QUE INSTALAMOS PARA MEJORAR LOS FORMULARIOS EN LAS PLANTILLAS -->
+
+{% block title %}Registrar Evento{% endblock %}
+<!-- SOBRESCRIBE EL BLOQUE title DE BASE.HTML -->
+
+{% block header %}Registrar un nuevo evento{% endblock %}
+<!-- SOBRESCRIBE EL BLOQUE header DE BASE.HTML -->
+
+{% block content %}
+<!-- INICIA EL BLOQUE content DE BASE.HTML -->
+
+<div class="container mt-5">
+    <!-- CONTENEDOR PRINCIPAL CON MARGEN SUPERIOR -->
+
+    <div class="card shadow-sm p-4">
+        <!-- TARJETA CON SOMBRA Y PADDING -->
+
+        <h3 class="mb-4">Datos del evento</h3>
+        <!-- TÍTULO SECCIÓN DE EVENTO -->
+
+        <form method="POST">
+            <!-- FORMULARIO HTML CON MÉTODO POST -->
+
+            {% csrf_token %}
+            <!-- TOKEN DE SEGURIDAD CSRF -->
+
+            <!-- CAMPOS DEL EVENTO -->
+            <div class="mb-3">
+                <label for="{{ evento_form.nombre.id_for_label }}" class="form-label">Nombre del evento</label>
+                {{ evento_form.nombre|add_class:"form-control" }}
+                <!-- CAMPO DE NOMBRE DEL EVENTO CON CLASE BOOTSTRAP form-control -->
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ evento_form.fecha.id_for_label }}" class="form-label">Fecha</label>
+                {{ evento_form.fecha|add_class:"form-control" }}
+                <!-- CAMPO DE FECHA CON CLASE form-control -->
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ evento_form.lugar.id_for_label }}" class="form-label">Lugar</label>
+                {{ evento_form.lugar|add_class:"form-control" }}
+                <!-- CAMPO DE LUGAR CON CLASE form-control -->
+            </div>
+
+            <h3 class="mt-4 mb-3">Participantes</h3>
+            <!-- TÍTULO SECCIÓN DE PARTICIPANTES -->
+
+            {{ formset.management_form }}
+            <!-- FORMULARIO DE CONTROL DEL FORMSET -->
+
+            {% for form in formset %}
+                <div class="border rounded p-3 mb-3">
+                    <!-- BLOQUE INDIVIDUAL PARA CADA PARTICIPANTE -->
+
+                    <div class="mb-3">
+                        <label for="{{ form.nombre.id_for_label }}" class="form-label">Nombre</label>
+                        {{ form.nombre|add_class:"form-control" }}
+                        <!-- CAMPO DE NOMBRE DEL PARTICIPANTE -->
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">Correo electrónico</label>
+                        {{ form.email|add_class:"form-control" }}
+                        <!-- CAMPO DE EMAIL DEL PARTICIPANTE -->
+                    </div>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-success mt-3">Guardar</button>
+            <!-- BOTÓN DE ENVÍO CON CLASE DE BOOTSTRAP btn-success -->
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+<!-- CIERRA EL BLOQUE content -->
+
+

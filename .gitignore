@@ -1,0 +1,27 @@
+# ENTORNO VIRTUAL
+venv/
+env/
+
+# COMPILACIÓN DE PYTHON
+__pycache__/
+*.py[cod]
+
+# BASE DE DATOS LOCAL
+*.sqlite3
+
+# ARCHIVOS TEMPORALES
+*.log
+*.pot
+
+# ARCHIVOS DEL SISTEMA
+.DS_Store
+Thumbs.db
+
+# CONFIGURACIÓN DE IDES
+.vscode/
+.idea/
+
+# ARCHIVOS ESTÁTICOS COMPILADOS
+/staticfiles/
+media/
+

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{# HEREDA EL TEMPLATE 'base.html' PARA USAR SU ESTRUCTURA GENERAL (HEADER, FOOTER, CSS, ETC.) #}
+
+{% block title %}Éxito{% endblock %}
+{# SOBRESCRIBE EL BLOQUE title PARA MOSTRAR "ÉXITO" EN LA PESTAÑA DEL NAVEGADOR #}
+
+{% block content %}
+{# INICIA EL BLOQUE 'content' DEFINIDO EN 'base.html' #}
+
+<div class="card p-4 shadow-sm text-center">
+    <h2 class="text-success mb-3">Evento registrado con éxito</h2>
+    {# TÍTULO INDICANDO QUE EL EVENTO SE HA REGISTRADO CORRECTAMENTE #}
+
+    <p><strong>Evento:</strong> {{ evento.nombre }}</p>
+    {# MUESTRA EL NOMBRE DEL EVENTO USANDO EL OBJETO 'evento' QUE LA VISTA PASÓ AL TEMPLATE #}
+
+    <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+    {# MUESTRA LA FECHA DEL EVENTO #}
+
+    <p><strong>Lugar:</strong> {{ evento.lugar }}</p>
+    {# MUESTRA EL LUGAR DEL EVENTO #}
+
+    <a href="{% url 'registrar_evento' %}" class="btn btn-primary mt-3">Registrar otro evento</a>
+    {# BOTÓN ESTILIZADO QUE REDIRIGE A LA VISTA 'registrar_evento' #}
+</div>
+
+{% endblock %}
+{# CIERRA EL BLOQUE 'content' #}
+

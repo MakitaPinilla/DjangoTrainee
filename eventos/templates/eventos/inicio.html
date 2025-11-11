@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{# HEREDA EL TEMPLATE 'base.html' PARA USAR SU ESTRUCTURA GENERAL (HEADER, FOOTER, CSS, ETC.) #}
+
+{% block header %}
+Aun queda mucho por hacer...
+{# BLOQUE HEADER PARA MOSTRAR EL ENCABEZADO DE LA PÁGINA #}
+{% endblock %}
+
+{% block content %}
+{# INICIA EL BLOQUE 'content' DEFINIDO EN 'base.html' #}
+
+<div class="card p-4 shadow-sm">
+    <h2 class="mb-3">¡Bienvenido!</h2>
+    {# TÍTULO SECUNDARIO PARA DAR MÁS VISUALIZACIÓN #}
+
+    <p>Puedes <a href="{% url 'registrar_evento' %}">registrar tu evento aquí</a>.</p>
+    {# ENLACE A LA VISTA 'registrar_evento' USANDO EL NAME DE LA RUTA #}
+
+    <p class="text-success small mt-3">
+        {# TEXTO DE AYUDA OPCIONAL #}
+        Esta aplicación permite crear eventos y agregar participantes.
+    </p>
+</div>
+
+{% endblock %}
+{# CIERRA EL BLOQUE 'content' #}
+
